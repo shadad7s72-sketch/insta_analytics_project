@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 const express = require('express');
 const axios = require('axios');
@@ -9,27 +8,35 @@ const IG_USER_ID = process.env.IG_USER_ID;
 
 app.use(express.json());
 
-// Profile
+// =======================
+// 📌  Get Instagram Profile
+// =======================
 app.get('/api/profile', async (req, res) => {
   try {
     const fields = 'id,username,account_type,media_count';
     const url = `https://graph.facebook.com/v18.0/${IG_USER_ID}?fields=${fields}&access_token=${ACCESS_TOKEN}`;
     const r = await axios.get(url);
     res.json(r.data);
-  } catch(e){
-    res.status(500).json({error: e.response?.data || e.message});
+  } catch (e) {
+    res.status(500).json({ error: e.response?.data || e.message });
   }
 });
 
-// Media
+// =======================
+// 📌  Get Media
+// =======================
 app.get('/api/media', async (req, res) => {
   try {
     const url = `https://graph.facebook.com/v18.0/${IG_USER_ID}/media?fields=id,caption,media_type,media_url,permalink,timestamp&access_token=${ACCESS_TOKEN}`;
     const r = await axios.get(url);
     res.json(r.data);
-  } catch(e){
-    res.status(500).json({error: e.response?.data || e.message});
+  } catch (e) {
+    res.status(500).json({ error: e.response?.data || e.message });
   }
 });
 
-app.listen(4000, ()=> console.log("Backend running on 4000"));
+// =======================
+// 📌 Render-compatible PORT
+// =======================
+const PORT = process.env.PORT || 4000;
+app.listen(PORT, () => console.log(`Backend running on port ${PORT}`));
